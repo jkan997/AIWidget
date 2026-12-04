@@ -1,0 +1,16 @@
+{
+  "name": "sharemap-traveller-ai-widget",
+  "version": "1.0.0",
+  "description": "An interactive AI Assistant widget built with TypeScript, jQuery, and LESS.",
+  "main": "dist/aiwn.js",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node dev.js"
+  },
+  "devDependencies": {
+    "@types/jquery": "^3.5.30",
+    "esbuild": "^0.25.0",
+    "less": "^4.2.0",
+    "typescript": "^5.4.5"
+  }
+}

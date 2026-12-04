@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShareMapTraveller Map Sandbox</title>
+  
+  <!-- Mapbox GL CSS -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.css" rel="stylesheet" />
+  
+  <!-- AIWidgetNext Stylesheet -->
+  <link rel="stylesheet" href="dist/aiwn.css?v=1.0.3" />
+  
+  <!-- Premium Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+      overflow: hidden;
+    }
+    
+    #map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    /* Overlay Title Bar */
+    .map-header {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      border-radius: 12px;
+      padding: 12px 20px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      max-width: 320px;
+    }
+    
+    .map-header h1 {
+      font-size: 16px;
+      margin: 0 0 4px 0;
+      color: #0f172a;
+      font-weight: 600;
+    }
+    
+    .map-header p {
+      font-size: 12px;
+      margin: 0;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* Custom styled marker */
+    .custom-marker {
+      cursor: pointer;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.15));
+      transition: transform 0.2s ease;
+    }
+    .custom-marker:hover {
+      transform: scale(1.2);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Map Container -->
+  <div id="map"></div>
+  
+  <!-- Overlay Header -->
+  <div class="map-header">
+    <h1>ShareMapTraveller Map Sandbox</h1>
+    <p>Discover and trace routes. Landmarks detected by the AI Assistant will automatically pin on the map. Click a pin or the chat button to navigate.</p>
+  </div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  
+  <!-- Mapbox GL JS -->
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.4.0/mapbox-gl.js"></script>
+  
+  <!-- Compiled Widget Code -->
+  <script src="dist/aiwn.js?v=1.0.3"></script>
+  
+  <!-- Map Logic -->
+  <script src="map.js"></script>
+</body>
+</html>
