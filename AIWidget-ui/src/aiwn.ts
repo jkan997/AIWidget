@@ -229,6 +229,8 @@ interface AIWidgetNextOptions {
   welcomeMessage?: string;
   primaryColor?: string;
   theme?: 'light' | 'dark';
+  fullScreen?: boolean;
+  fullscreen?: boolean;
   suggestions?: string[];
   showSuggestions?: boolean;
   showChatSelector?: boolean;
@@ -256,6 +258,7 @@ let config: AIWidgetNextOptions = {
   welcomeMessage: 'Hello! I am your AI assistant for ShareMapTraveller. How can I help you plan your journey today?',
   primaryColor: '#6366f1',
   theme: 'light',
+  fullScreen: false,
   renderPlaceMetadata: false,
   userId: 'user-123',
   debugMode: false,
@@ -268,6 +271,7 @@ let config: AIWidgetNextOptions = {
 
 // State variables
 let $container: JQuery<HTMLElement>;
+let $backdrop: JQuery<HTMLElement>;
 let $window: JQuery<HTMLElement>;
 let $body: JQuery<HTMLElement>;
 let $input: JQuery<HTMLTextAreaElement>;
@@ -292,6 +296,13 @@ const icons = {
 function init(options: AIWidgetNextOptions) {
   // Extend default config with user options
   config = { ...config, ...options };
+
+  // Normalize fullScreen option (support both fullScreen and fullscreen)
+  if (options.fullScreen !== undefined) {
+    config.fullScreen = Boolean(options.fullScreen);
+  } else if (options.fullscreen !== undefined) {
+    config.fullScreen = Boolean(options.fullscreen);
+  }
 
   // Resolve initial language parameter [en, pl]
   if (options.lang) {
@@ -379,11 +390,12 @@ function applyStylesAndTheme() {
 function createWidgetDOM() {
   // Remove existing container if re-initializing
   $('.aiwn-widget-container').remove();
+  isWindowOpen = false;
 
   const themeClass = config.theme === 'dark' ? 'aiwn-dark-theme' : '';
+  const fullScreenClass = config.fullScreen ? 'aiwn-fullscreen' : '';
 
-  const html = `
-      <div class="aiwn-widget-container ${themeClass}">
+  const chatWindowHtml = `
         <!-- Chat Window -->
         <div class="aiwn-chat-window">
           <!-- Header -->
@@ -423,6 +435,15 @@ function createWidgetDOM() {
             <button class="aiwn-send-btn" disabled>${icons.send}</button>
           </div>
         </div>
+  `;
+
+  const wrappedWindowHtml = config.fullScreen
+    ? `<div class="aiwn-fullscreen-backdrop">${chatWindowHtml}</div>`
+    : chatWindowHtml;
+
+  const html = `
+      <div class="aiwn-widget-container ${themeClass} ${fullScreenClass}">
+        ${wrappedWindowHtml}
         
         <!-- Floating Launcher -->
         <button class="aiwn-launcher">
@@ -436,6 +457,7 @@ function createWidgetDOM() {
 
   // Cache jQuery elements
   $container = $('.aiwn-widget-container');
+  $backdrop = $container.find('.aiwn-fullscreen-backdrop');
   $window = $container.find('.aiwn-chat-window');
   $body = $container.find('.aiwn-chat-body');
   $input = $container.find('.aiwn-textarea') as JQuery<HTMLTextAreaElement>;
@@ -462,6 +484,20 @@ function bindEvents() {
   // Close window action
   $container.find('.aiwn-btn-close').on('click', () => {
     close();
+  });
+
+  // Close when clicking the fullscreen backdrop outside the chat window
+  $backdrop.on('click', (e) => {
+    if (e.target === e.currentTarget) {
+      close();
+    }
+  });
+
+  // Close on Escape key when open in fullscreen mode
+  $(document).off('keydown.aiwn').on('keydown.aiwn', (e) => {
+    if (e.key === 'Escape' && isWindowOpen && config.fullScreen) {
+      close();
+    }
   });
 
   // Auto-growing input text-area and enabling/disabling send button
@@ -606,6 +642,7 @@ function toggle() {
 
 function open() {
   isWindowOpen = true;
+  $backdrop.addClass('aiwn-open');
   $window.addClass('aiwn-open');
   $launcher.addClass('aiwn-active');
   setTimeout(() => {
@@ -615,6 +652,7 @@ function open() {
 
 function close() {
   isWindowOpen = false;
+  $backdrop.removeClass('aiwn-open');
   $window.removeClass('aiwn-open');
   $launcher.removeClass('aiwn-active');
 }

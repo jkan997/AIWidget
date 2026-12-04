@@ -165,11 +165,15 @@ $(document).ready(function () {
     initAiwn();
   }
   
+  const urlParams = new URLSearchParams(window.location.search);
+  const fullScreen = urlParams.get('fullScreen') === 'true' || urlParams.get('fullscreen') === 'true';
+
   window.AIWidgetNext.init({
     title: 'AI Map Assistant',
     welcomeMessage: 'Hello! Ask me about travel destinations, hotels, or tourist spots in Poland (e.g. cisna, zakopane, bieszczady, krakow). I will automatically pin them on the map!',
     primaryColor: '#6366f1',
     theme: 'light',
+    fullScreen: fullScreen,
     renderPlaceMetadata: false, // Mode 2: Extract silently & trigger event
     userId: 'testuser_' + Math.round(Math.random() * 100000),
     debugMode: true,

@@ -2,3 +2,7 @@ node_modules
 .DS_Store
 .env
 cert
+.vscode
+**/__pycache__
+polregio_kb_pdf
+runserver.sh

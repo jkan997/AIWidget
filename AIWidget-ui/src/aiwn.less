@@ -758,6 +758,57 @@
       }
     }
   }
+
+  /* Full Screen Mode (Centered 800x600 Modal with 0.5 Black Backdrop) */
+  &.aiwn-fullscreen {
+    .aiwn-fullscreen-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+
+      &.aiwn-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    .aiwn-chat-window {
+      width: 800px;
+      height: 600px;
+      max-width: calc(100vw - 32px);
+      max-height: calc(100vh - 32px);
+      margin-bottom: 0;
+      transform: scale(0.95);
+      transform-origin: center center;
+
+      &.aiwn-open {
+        transform: scale(1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      @media (max-width: 480px) {
+        width: calc(100vw - 32px);
+        height: calc(100vh - 32px);
+        bottom: auto;
+        right: auto;
+      }
+    }
+
+    .aiwn-launcher {
+      z-index: 1;
+    }
+  }
 }
 
 /* Animations */

@@ -351,6 +351,14 @@
             </select>
           </div>
 
+          <div class="form-group">
+            <label for="fullscreen-select">Display Mode</label>
+            <select id="fullscreen-select" class="form-control">
+              <option value="false">Widget (Bottom-Right)</option>
+              <option value="true">Full Screen Mode (800×600 Centered)</option>
+            </select>
+          </div>
+
           <div class="form-group" style="margin-bottom: 25px;">
             <button type="submit" class="btn" style="width: 100%;">Apply & Re-Initialize</button>
           </div>
@@ -394,7 +402,7 @@
       $(`.preset-btn[data-color="#6366f1"]`).addClass('active');
 
       // Automatically re-initialize on drop-down changes, user ID changes, or color picking
-      $('#theme-select, #engine-select, #render-places-select, #primary-color-picker, #user-id-input, #show-suggestions-select').on('change', function () {
+      $('#theme-select, #engine-select, #render-places-select, #primary-color-picker, #user-id-input, #show-suggestions-select, #fullscreen-select').on('change', function () {
         console.log(`[Sandbox] Options updated. Re-initializing...`);
         initWidget();
       });
@@ -415,6 +423,7 @@
       const renderPlaces = $('#render-places-select').val();
       const userId = $('#user-id-input').val();
       const showSuggestions = $('#show-suggestions-select').val();
+      const fullScreen = $('#fullscreen-select').val();
 
       // Configure variables for our sandbox view
       document.documentElement.style.setProperty('--accent-color', primaryColor);
@@ -425,6 +434,7 @@
         welcomeMessage: welcomeMessage,
         primaryColor: primaryColor,
         theme: theme,
+        fullScreen: (fullScreen === 'true'),
         renderPlaceMetadata: (renderPlaces === 'true'),
         showSuggestions: (showSuggestions === 'true'),
         userId: userId
